@@ -13,6 +13,12 @@
 		916C12342E42560A00158FBB /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916C12332E42560500158FBB /* Habit.swift */; };
 		91965DA12E4F50C50012D74C /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA02E4F50C50012D74C /* MainView.swift */; };
 		91965DA32E4F50E80012D74C /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA22E4F50E80012D74C /* MainViewModel.swift */; };
+		91965DA62E4F52500012D74C /* HabitCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA52E4F52500012D74C /* HabitCell.swift */; };
+		91965DAD2E4F5D9B0012D74C /* FontLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DAC2E4F5D940012D74C /* FontLibrary.swift */; };
+		91965DB22E4F60910012D74C /* PTSerif-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 91965DB02E4F60910012D74C /* PTSerif-Bold.ttf */; };
+		91965DB32E4F60910012D74C /* PTSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 91965DB12E4F60910012D74C /* PTSerif-Regular.ttf */; };
+		91965DB52E4F634B0012D74C /* DaysOfWeek.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DB42E4F63420012D74C /* DaysOfWeek.swift */; };
+		91965DB72E4F691A0012D74C /* TextFieldCustom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DB62E4F690D0012D74C /* TextFieldCustom.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +29,13 @@
 		916C12332E42560500158FBB /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
 		91965DA02E4F50C50012D74C /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		91965DA22E4F50E80012D74C /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		91965DA52E4F52500012D74C /* HabitCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCell.swift; sourceTree = "<group>"; };
+		91965DAC2E4F5D940012D74C /* FontLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontLibrary.swift; sourceTree = "<group>"; };
+		91965DB02E4F60910012D74C /* PTSerif-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PTSerif-Bold.ttf"; sourceTree = "<group>"; };
+		91965DB12E4F60910012D74C /* PTSerif-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PTSerif-Regular.ttf"; sourceTree = "<group>"; };
+		91965DB42E4F63420012D74C /* DaysOfWeek.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaysOfWeek.swift; sourceTree = "<group>"; };
+		91965DB62E4F690D0012D74C /* TextFieldCustom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldCustom.swift; sourceTree = "<group>"; };
+		91965DBA2E4F6F170012D74C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +76,7 @@
 		916C122C2E42555A00158FBB /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				91965DA72E4F5D6D0012D74C /* Fonts */,
 				916C12292E42555A00158FBB /* Assets.xcassets */,
 				916C122A2E42555A00158FBB /* ContentView.swift */,
 				916C122B2E42555A00158FBB /* HabityApp.swift */,
@@ -74,6 +88,7 @@
 			isa = PBXGroup;
 			children = (
 				91965DA02E4F50C50012D74C /* MainView.swift */,
+				91965DA42E4F51F80012D74C /* ViewElements */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -89,12 +104,33 @@
 		916C122F2E42555A00158FBB /* Habity */ = {
 			isa = PBXGroup;
 			children = (
+				91965DBA2E4F6F170012D74C /* Info.plist */,
 				916C12282E42555A00158FBB /* Model */,
 				916C122D2E42555A00158FBB /* View */,
 				916C122E2E42555A00158FBB /* ViewModel */,
 				916C122C2E42555A00158FBB /* Resources */,
 			);
 			path = Habity;
+			sourceTree = "<group>";
+		};
+		91965DA42E4F51F80012D74C /* ViewElements */ = {
+			isa = PBXGroup;
+			children = (
+				91965DB62E4F690D0012D74C /* TextFieldCustom.swift */,
+				91965DB42E4F63420012D74C /* DaysOfWeek.swift */,
+				91965DA52E4F52500012D74C /* HabitCell.swift */,
+			);
+			path = ViewElements;
+			sourceTree = "<group>";
+		};
+		91965DA72E4F5D6D0012D74C /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				91965DAC2E4F5D940012D74C /* FontLibrary.swift */,
+				91965DB02E4F60910012D74C /* PTSerif-Bold.ttf */,
+				91965DB12E4F60910012D74C /* PTSerif-Regular.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -158,6 +194,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				91965DB22E4F60910012D74C /* PTSerif-Bold.ttf in Resources */,
+				91965DB32E4F60910012D74C /* PTSerif-Regular.ttf in Resources */,
 				916C12322E42555A00158FBB /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -169,9 +207,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				91965DAD2E4F5D9B0012D74C /* FontLibrary.swift in Sources */,
 				91965DA32E4F50E80012D74C /* MainViewModel.swift in Sources */,
 				916C12342E42560A00158FBB /* Habit.swift in Sources */,
+				91965DA62E4F52500012D74C /* HabitCell.swift in Sources */,
 				91965DA12E4F50C50012D74C /* MainView.swift in Sources */,
+				91965DB52E4F634B0012D74C /* DaysOfWeek.swift in Sources */,
+				91965DB72E4F691A0012D74C /* TextFieldCustom.swift in Sources */,
 				916C12302E42555A00158FBB /* ContentView.swift in Sources */,
 				916C12312E42555A00158FBB /* HabityApp.swift in Sources */,
 			);
@@ -309,6 +351,7 @@
 				DEVELOPMENT_ASSET_PATHS = Habity/Resources/Assets.xcassets;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Habity/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -337,6 +380,7 @@
 				DEVELOPMENT_ASSET_PATHS = Habity/Resources/Assets.xcassets;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Habity/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

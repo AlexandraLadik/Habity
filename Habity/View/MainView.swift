@@ -9,7 +9,25 @@ import SwiftUI
 
 struct MainView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            VStack {
+                
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Habits").font(.headerBig)
+                    
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("", systemImage: "gearshape") {
+                       
+                    }
+                    .tint(.black)
+                }
+            }
+        }
+       
     }
 }
 

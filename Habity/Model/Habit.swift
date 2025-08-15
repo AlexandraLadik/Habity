@@ -13,13 +13,13 @@ class Habit {
     var goal: String?
     var description: String?
     var notification: Bool = true
+    var isDone: Bool = false
     
-    init(name: String, daysAWeek: Int, goal: String? = nil, description: String? = nil, notification: Bool) {
+    init(name: String, daysAWeek: Int, goal: String?, description: String?) {
         self.name = name
         self.daysAWeek = daysAWeek
         self.goal = goal
         self.description = description
-        self.notification = notification
     }
    
 }
