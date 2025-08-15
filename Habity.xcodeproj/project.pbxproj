@@ -6,17 +6,24 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		916C12302E42555A00158FBB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916C122A2E42555A00158FBB /* ContentView.swift */; };
+		916C12312E42555A00158FBB /* HabityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916C122B2E42555A00158FBB /* HabityApp.swift */; };
+		916C12322E42555A00158FBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 916C12292E42555A00158FBB /* Assets.xcassets */; };
+		916C12342E42560A00158FBB /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916C12332E42560500158FBB /* Habit.swift */; };
+		91965DA12E4F50C50012D74C /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA02E4F50C50012D74C /* MainView.swift */; };
+		91965DA32E4F50E80012D74C /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA22E4F50E80012D74C /* MainViewModel.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		916C12152E4254B600158FBB /* Habity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Habity.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		916C12292E42555A00158FBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		916C122A2E42555A00158FBB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		916C122B2E42555A00158FBB /* HabityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabityApp.swift; sourceTree = "<group>"; };
+		916C12332E42560500158FBB /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		91965DA02E4F50C50012D74C /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		91965DA22E4F50E80012D74C /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		916C12172E4254B600158FBB /* Habity */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Habity;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		916C12122E4254B600158FBB /* Frameworks */ = {
@@ -32,7 +39,7 @@
 		916C120C2E4254B600158FBB = {
 			isa = PBXGroup;
 			children = (
-				916C12172E4254B600158FBB /* Habity */,
+				916C122F2E42555A00158FBB /* Habity */,
 				916C12162E4254B600158FBB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +50,51 @@
 				916C12152E4254B600158FBB /* Habity.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		916C12282E42555A00158FBB /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				916C12332E42560500158FBB /* Habit.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		916C122C2E42555A00158FBB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				916C12292E42555A00158FBB /* Assets.xcassets */,
+				916C122A2E42555A00158FBB /* ContentView.swift */,
+				916C122B2E42555A00158FBB /* HabityApp.swift */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		916C122D2E42555A00158FBB /* View */ = {
+			isa = PBXGroup;
+			children = (
+				91965DA02E4F50C50012D74C /* MainView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		916C122E2E42555A00158FBB /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				91965DA22E4F50E80012D74C /* MainViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		916C122F2E42555A00158FBB /* Habity */ = {
+			isa = PBXGroup;
+			children = (
+				916C12282E42555A00158FBB /* Model */,
+				916C122D2E42555A00158FBB /* View */,
+				916C122E2E42555A00158FBB /* ViewModel */,
+				916C122C2E42555A00158FBB /* Resources */,
+			);
+			path = Habity;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +111,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				916C12172E4254B600158FBB /* Habity */,
 			);
 			name = Habity;
 			packageProductDependencies = (
@@ -109,6 +158,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				916C12322E42555A00158FBB /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +169,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				91965DA32E4F50E80012D74C /* MainViewModel.swift in Sources */,
+				916C12342E42560A00158FBB /* Habit.swift in Sources */,
+				91965DA12E4F50C50012D74C /* MainView.swift in Sources */,
+				916C12302E42555A00158FBB /* ContentView.swift in Sources */,
+				916C12312E42555A00158FBB /* HabityApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,6 +306,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = Habity/Resources/Assets.xcassets;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -278,6 +334,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = Habity/Resources/Assets.xcassets;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
