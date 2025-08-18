@@ -11,6 +11,12 @@
 		916C12312E42555A00158FBB /* HabityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916C122B2E42555A00158FBB /* HabityApp.swift */; };
 		916C12322E42555A00158FBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 916C12292E42555A00158FBB /* Assets.xcassets */; };
 		916C12342E42560A00158FBB /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916C12332E42560500158FBB /* Habit.swift */; };
+		9174023E2E52049200BE5118 /* NewHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9174023D2E52049200BE5118 /* NewHabitView.swift */; };
+		917402402E5204A800BE5118 /* NewHabitViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9174023F2E52049F00BE5118 /* NewHabitViewModel.swift */; };
+		917402422E52051700BE5118 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917402412E52050A00BE5118 /* SettingsView.swift */; };
+		917402442E52052200BE5118 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917402432E52051A00BE5118 /* StatisticsView.swift */; };
+		917402462E52058400BE5118 /* Days.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917402452E52058100BE5118 /* Days.swift */; };
+		917402482E520A6C00BE5118 /* DaysViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917402472E520A6600BE5118 /* DaysViewModel.swift */; };
 		91965DA12E4F50C50012D74C /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA02E4F50C50012D74C /* MainView.swift */; };
 		91965DA32E4F50E80012D74C /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA22E4F50E80012D74C /* MainViewModel.swift */; };
 		91965DA62E4F52500012D74C /* HabitCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91965DA52E4F52500012D74C /* HabitCell.swift */; };
@@ -27,6 +33,12 @@
 		916C122A2E42555A00158FBB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		916C122B2E42555A00158FBB /* HabityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabityApp.swift; sourceTree = "<group>"; };
 		916C12332E42560500158FBB /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		9174023D2E52049200BE5118 /* NewHabitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewHabitView.swift; sourceTree = "<group>"; };
+		9174023F2E52049F00BE5118 /* NewHabitViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewHabitViewModel.swift; sourceTree = "<group>"; };
+		917402412E52050A00BE5118 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		917402432E52051A00BE5118 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		917402452E52058100BE5118 /* Days.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Days.swift; sourceTree = "<group>"; };
+		917402472E520A6600BE5118 /* DaysViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaysViewModel.swift; sourceTree = "<group>"; };
 		91965DA02E4F50C50012D74C /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		91965DA22E4F50E80012D74C /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
 		91965DA52E4F52500012D74C /* HabitCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCell.swift; sourceTree = "<group>"; };
@@ -69,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				916C12332E42560500158FBB /* Habit.swift */,
+				917402452E52058100BE5118 /* Days.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -88,6 +101,9 @@
 			isa = PBXGroup;
 			children = (
 				91965DA02E4F50C50012D74C /* MainView.swift */,
+				9174023D2E52049200BE5118 /* NewHabitView.swift */,
+				917402412E52050A00BE5118 /* SettingsView.swift */,
+				917402432E52051A00BE5118 /* StatisticsView.swift */,
 				91965DA42E4F51F80012D74C /* ViewElements */,
 			);
 			path = View;
@@ -96,6 +112,8 @@
 		916C122E2E42555A00158FBB /* ViewModel */ = {
 			isa = PBXGroup;
 			children = (
+				917402472E520A6600BE5118 /* DaysViewModel.swift */,
+				9174023F2E52049F00BE5118 /* NewHabitViewModel.swift */,
 				91965DA22E4F50E80012D74C /* MainViewModel.swift */,
 			);
 			path = ViewModel;
@@ -106,8 +124,8 @@
 			children = (
 				91965DBA2E4F6F170012D74C /* Info.plist */,
 				916C12282E42555A00158FBB /* Model */,
-				916C122D2E42555A00158FBB /* View */,
 				916C122E2E42555A00158FBB /* ViewModel */,
+				916C122D2E42555A00158FBB /* View */,
 				916C122C2E42555A00158FBB /* Resources */,
 			);
 			path = Habity;
@@ -208,13 +226,19 @@
 			buildActionMask = 2147483647;
 			files = (
 				91965DAD2E4F5D9B0012D74C /* FontLibrary.swift in Sources */,
+				917402402E5204A800BE5118 /* NewHabitViewModel.swift in Sources */,
 				91965DA32E4F50E80012D74C /* MainViewModel.swift in Sources */,
+				917402482E520A6C00BE5118 /* DaysViewModel.swift in Sources */,
 				916C12342E42560A00158FBB /* Habit.swift in Sources */,
+				917402462E52058400BE5118 /* Days.swift in Sources */,
 				91965DA62E4F52500012D74C /* HabitCell.swift in Sources */,
+				917402442E52052200BE5118 /* StatisticsView.swift in Sources */,
 				91965DA12E4F50C50012D74C /* MainView.swift in Sources */,
 				91965DB52E4F634B0012D74C /* DaysOfWeek.swift in Sources */,
 				91965DB72E4F691A0012D74C /* TextFieldCustom.swift in Sources */,
 				916C12302E42555A00158FBB /* ContentView.swift in Sources */,
+				917402422E52051700BE5118 /* SettingsView.swift in Sources */,
+				9174023E2E52049200BE5118 /* NewHabitView.swift in Sources */,
 				916C12312E42555A00158FBB /* HabityApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

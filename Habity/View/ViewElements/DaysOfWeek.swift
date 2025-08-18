@@ -8,28 +8,41 @@
 import SwiftUI
 
 struct DaysOfWeek: View {
-    let days: [String] = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+    @State var viewModel = DaysViewModel()
     var body: some View {
-        
         HStack {
-            ForEach(days, id: \.self) {day in
+            ForEach(viewModel.days) { day in
                 Button {
-                    
+                    viewModel.selectDay(day)
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(true ? Color.customGreen : Color.customGreen50)
+                            .fill(getColor(for: day))
                             .frame(width: 40, height: 40)
-                        Text(day)
+                        Text(day.name)
                             .font(.dayFont)
                             .tint(.black)
                     }
                 }
             }
         }
+        .onAppear {
+                    viewModel.updateToday()
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                    viewModel.updateToday() 
+                }
         
     }
-
+    private func getColor(for day: Days) -> Color {
+           if day.isSelected {
+               return .customGreen
+           } else if day.isToday && !viewModel.hasSelectedDay {
+               return .customGreen
+           } else {
+               return .customGreen50
+           }
+       }
 }
 
 #Preview {

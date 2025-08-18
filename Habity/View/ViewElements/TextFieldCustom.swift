@@ -9,9 +9,9 @@ import SwiftUI
 
 struct TextFieldCustom: View {
     var placeHolder: String
-   @State private var text: String = ""
+    @Binding var textInput: String
     var body: some View {
-        TextField("", text: $text, prompt: Text(placeHolder))
+        TextField("", text: $textInput, prompt: Text(placeHolder))
             .padding(30)
             .frame(height: 69)
             .background(.customGreen50)
@@ -19,6 +19,3 @@ struct TextFieldCustom: View {
     }
 }
 
-#Preview {
-    TextFieldCustom(placeHolder: "name")
-}

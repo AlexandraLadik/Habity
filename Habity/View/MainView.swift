@@ -8,28 +8,59 @@
 import SwiftUI
 
 struct MainView: View {
+    @State var viewModel = MainViewModel(habits: .init())
+    @State private var isPresented: Bool = false
     var body: some View {
         NavigationStack {
-            VStack {
-                
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("Habits").font(.headerBig)
-                    
+            VStack(alignment: .leading) {
+                DaysOfWeek().padding(.vertical, 20)
+                HStack {
+                    Text("My habits").font(.headerNormal)
+                    Spacer()
+                    Text("1/3 completed")
+                        .font(.goalFont)
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("", systemImage: "gearshape") {
-                       
+                VStack {
+                    ForEach(viewModel.habits, id: \.name) { habit in
+                        HabitCell(habit: habit)
                     }
-                    .tint(.black)
+                }
+                Text("Completed").font(.headerNormal)
+                VStack {
+                    ForEach(viewModel.completedHabits, id: \.name) { habit in
+                        HabitCell(habit: habit)
+                    }
+                }
+                    Spacer()
+                }
+                .padding()
+                .fullScreenCover(isPresented: $isPresented, content: {
+                    
+                })
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        Text("Habits").font(.headerBig)
+                        
+                    }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("", systemImage: "gearshape") {
+                            
+                        }
+                        .tint(.black)
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("", systemImage: "plus") {
+                            isPresented = true
+                        }
+                        .tint(.black)
+                    }
                 }
             }
+            
         }
-       
     }
-}
+
 
 #Preview {
     MainView()
