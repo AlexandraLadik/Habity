@@ -11,7 +11,8 @@ import SwiftUI
 struct HabityApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView(viewModel: .init(dataSource: .shared))
         }
+        
     }
 }

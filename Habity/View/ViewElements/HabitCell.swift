@@ -35,5 +35,5 @@ struct HabitCell: View {
 }
 
 #Preview {
-    HabitCell(habit: .init(name: "Meditation", daysAWeek: 3, goal: "10 min", description: ""))
+    HabitCell(habit: .init(name: "Meditation", daysAWeek: [], goal: "10 min", description: ""))
 }

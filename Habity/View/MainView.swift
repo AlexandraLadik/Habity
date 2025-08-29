@@ -6,9 +6,10 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct MainView: View {
-    @State var viewModel = MainViewModel(habits: .init())
+    @State var viewModel = MainViewModel(dataSource: .shared)
     @State private var isPresented: Bool = false
     var body: some View {
         NavigationStack {
@@ -20,22 +21,38 @@ struct MainView: View {
                     Text("1/3 completed")
                         .font(.goalFont)
                 }
-                VStack {
-                    ForEach(viewModel.habits, id: \.name) { habit in
+                
+                List{
+                    ForEach(viewModel.habits) { habit in
                         HabitCell(habit: habit)
+                            .listRowInsets(EdgeInsets())
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) {
+                                    viewModel.deleteHabit(habit: habit)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
                     }
-                }
-                Text("Completed").font(.headerNormal)
-                VStack {
-                    ForEach(viewModel.completedHabits, id: \.name) { habit in
-                        HabitCell(habit: habit)
+                }.listStyle(PlainListStyle())
+                    .scrollIndicators(.never)
+                
+            
+                if !viewModel.completedHabits.isEmpty {
+                    Text("Completed").font(.headerNormal)
+                    VStack {
+                        ForEach(viewModel.completedHabits) { habit in
+                            HabitCell(habit: habit)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                     }
+                    
                 }
-                    Spacer()
                 }
                 .padding()
                 .fullScreenCover(isPresented: $isPresented, content: {
-                    
+                    NewHabitView(viewModel: viewModel)
                 })
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -56,12 +73,13 @@ struct MainView: View {
                         .tint(.black)
                     }
                 }
+              
             }
             
         }
-    }
+}
 
 
 #Preview {
-    MainView()
+    MainView(viewModel: .init(dataSource: .shared))
 }

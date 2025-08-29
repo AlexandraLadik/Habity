@@ -6,15 +6,17 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct NewHabitView: View {
-    @State var viewModel = NewHabitViewModel()
     @State private var isOnNotification: Bool = true
-    @State private var picked: String = "every day"
+    @State private var picked: String = "Every day"
     @State private var name: String = ""
     @State private var goal: String = ""
     @State private var description: String = ""
-    
+    @Environment(\.dismiss) var dismiss
+    @State var viewModel: MainViewModel
+ 
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 20) {
@@ -23,10 +25,9 @@ struct NewHabitView: View {
                 HStack {
                     Text("How often?").font(.nameFont)
                     Spacer()
-                    Picker(picked, selection: $picked) {
-                        ForEach(viewModel.howOften, id: \.self) { name in
-                            Text(name)
-                            .font(.nameFont)
+                    Picker("Pick", selection: $viewModel.howOftenPicked) {
+                        ForEach(MainViewModel.howOften.allCases, id: \.self) { name in
+                            Text(name.rawValue).tag(name)
                         }
                     }
             }
@@ -40,18 +41,24 @@ struct NewHabitView: View {
                 HStack(alignment: .center) {
                     Spacer()
                     Button {
-                        
-                    } label: {
+                        viewModel.createHabit(name: name, daysAWeek: Days.days, goal: goal, description: description, notification: isOnNotification, isDone: false)
+                        name = ""
+                        goal = ""
+                        description = ""
+                        dismiss()
+                    }
+                    label: {
                         Text("Save")
                             .font(.nameFont)
                             .tint(.white)
                             .frame(width: 100, height: 40)
-                            .background(.customGreen)
+                            .background(.customGreen50)
                             .clipShape(RoundedRectangle(cornerRadius: 70))
                     }
+                    
                     Spacer()
 
-                }
+                }.disabled(name.isEmpty)
             Spacer()
             
         }
@@ -60,6 +67,18 @@ struct NewHabitView: View {
             ToolbarItem(placement: .principal) {
                 Text("New Habit").font(.headerBig)
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    name = ""
+                    goal = ""
+                    description = ""
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .tint(.black)
+                }
+
+            }
         }
     }
         }
@@ -67,5 +86,6 @@ struct NewHabitView: View {
 
 
 #Preview {
-    NewHabitView()
+    NewHabitView(viewModel: .init(dataSource: .shared))
+        .modelContainer(Habit.preview)
 }

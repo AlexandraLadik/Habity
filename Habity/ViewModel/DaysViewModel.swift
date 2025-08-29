@@ -9,19 +9,13 @@ import SwiftUI
 
 @Observable
 final class DaysViewModel {
-    var days: [Days]
+    var days: [Days] = Days.days
+ 
     
     var hasSelectedDay: Bool {
             days.contains { $0.isSelected }
         }
     
-    init() {
-        let dayNames = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
-     
-        self.days = dayNames.enumerated().map { index, name in
-            Days(name: name, dayIndex: index, isSelected: false)
-        }
-    }
     func updateToday() {
             let todayIndex = getTodayIndex()
             days.indices.forEach { index in
@@ -39,4 +33,7 @@ final class DaysViewModel {
             days[index].isSelected = true
         }
     }
+    
+    
+    
 }
