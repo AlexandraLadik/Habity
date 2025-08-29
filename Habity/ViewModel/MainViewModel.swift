@@ -13,6 +13,7 @@ final class MainViewModel {
     let dataSource: SwiftDataService
     var habits: [Habit] = []
     var completedHabits: [Habit] { habits.filter { $0.isDone } }
+    var uncompletedHabits: [Habit] { habits.filter { !$0.isDone } }
     enum howOften: String, Codable, CaseIterable {
         case everyDay = "Every day"
         case weekly = "Weekly"

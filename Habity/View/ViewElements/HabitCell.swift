@@ -16,12 +16,12 @@ struct HabitCell: View {
                     .font(.nameFont)
                 Text("Goal: \(habit.goal ?? "")")
                     .font(.goalFont)
-                    .foregroundStyle(.gray)
+                    .foregroundStyle(habit.isDone ? .black : .gray)
             }
             .padding(.horizontal, 30)
             Spacer()
             Button {
-                
+                habit.isDone.toggle()
             } label: {
                 Image(systemName: habit.isDone ? "checkmark" : "circle")
                     .tint(.black)

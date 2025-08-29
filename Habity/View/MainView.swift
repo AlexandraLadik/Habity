@@ -23,7 +23,7 @@ struct MainView: View {
                 }
                 
                 List{
-                    ForEach(viewModel.habits) { habit in
+                    ForEach(viewModel.uncompletedHabits) { habit in
                         HabitCell(habit: habit)
                             .listRowInsets(EdgeInsets())
                             .frame(maxWidth: .infinity, alignment: .leading)
